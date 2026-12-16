@@ -1,0 +1,76 @@
+# UskBreakIn Configuration
+
+database:
+  file: "database.db"
+
+beacon:
+  base-price: 10000.0
+  repair-cost: 5000.0
+  levels:
+    1:
+      radius: 3
+      upgrade-cost: 0
+    2:
+      radius: 5
+      upgrade-cost: 100000
+      required-items:
+        - "DIAMOND:50"
+    3:
+      radius: 7
+      upgrade-cost: 250000
+      required-items:
+        - "DIAMOND:64"
+        - "NETHERITE_SCRAP:16"
+    4:
+      radius: 9
+      upgrade-cost: 500000
+      required-items:
+        - "NETHER_STAR:1"
+    5:
+      radius: 11
+      upgrade-cost: 1000000
+      required-items:
+        - "NETHER_STAR:5"
+
+raid:
+  max-duration: 1800
+  chill-duration: 600
+  steal:
+    max-blocks-broken: 10
+    max-blocks-placed: 20
+    free-blocks:
+      - STONE
+      - COBBLESTONE
+      - DIRT
+      - GRAVEL
+      - SAND
+      - NETHERRACK
+      - COBBLED_DEEPSLATE
+      - DEEPSLATE
+      - TUFF
+
+# Progressive defense phases (raid = 30 min total)
+# Phase 1: 0-10 min, Phase 2: 10-20 min, Phase 3: 20-30 min
+raid-phases:
+  phase-1-duration: 600
+  phase-2-duration: 600
+  spawn-intervals:
+    phase-1: 200
+    phase-2: 120
+    phase-3: 60
+  mobs-per-wave:
+    phase-1: 2
+    phase-2: 3
+    phase-3: 4
+  potion-interval: 100
+  shulker-interval: 80
+
+# Level scaling per beacon level
+level-scaling:
+  health-per-level: 0.35
+  spawn-count-per-level: 0.5
+  speed-per-level: 0.15
+  shulker-speed-per-level: 0.2
+
+clans:
+  change-cooldown: 86400

@@ -1,0 +1,93 @@
+﻿# UskAssist - Configuration
+# Inventory GUI Menu System for Java players
+
+# Menu Item Settings
+menu-item:
+  enabled: true
+  material: COMPASS
+  custom-model-data: 1
+  name: "§6§lPainel do Jogador"
+  lore:
+    - "§7Clique para abrir o menu"
+    - "§7de gerenciamento do servidor"
+    - ""
+    - "§eJogadores Online: §f%server_online%"
+    - "§eJava: §f%uskassist_java_online%"
+    - "§eBedrock: §f%uskassist_bedrock_online%"
+  slot: 8
+  unbreakable: true
+  hide-flags: true
+  protection:
+    prevent-drop: false
+    prevent-move: false
+    prevent-place: true
+    prevent-break: true
+    prevent-despawn: true
+    respawn-item: true
+
+# General Settings
+use-placeholderapi: true
+log-commands: false
+
+# Universal Command Settings
+universal-command:
+  enabled: true
+  command: "assist"
+  aliases: ["menu", "mainmenu", "painel"]
+  permission: "uskassist.use"
+  give-item: true
+  give-item-slot: -1
+  message-give: "§aItem de menu recebido!"
+  message-no-permission: "§cSem permissao."
+  message-disabled: "§cO item de menu esta desabilitado no config."
+
+# GUI Settings
+gui:
+  title: "§6§lPainel do Jogador"
+  size: 54
+  background: GRAY_STAINED_GLASS_PANE
+
+# Command Interception (for Java players)
+command-interception:
+  enabled: true
+  commands:
+    - "shop"
+    - "ah"
+    - "auction"
+    - "warps"
+    - "warp"
+    - "homes"
+    - "home"
+    - "tpa"
+    - "tpahere"
+    - "back"
+    - "balance"
+    - "money"
+    - "eco"
+    - "pay"
+    - "kits"
+    - "kit"
+    - "clan"
+    - "clans"
+    - "faction"
+    - "jobs"
+    - "events"
+    - "menu"
+    - "mainmenu"
+    - "assist"
+
+# Integration Settings
+integrations:
+  essentials-x: true
+  player-warps: true
+  auction-house: true
+  simple-clans: true
+  dynamic-shop: true
+  economy-shop-gui: true
+  ax-rewards: true
+
+# Performance
+performance:
+  cache-menus: true
+  cache-time: 30
+  async-menu-generation: true

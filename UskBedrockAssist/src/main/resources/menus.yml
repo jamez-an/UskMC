@@ -1,0 +1,286 @@
+# Menu Configuration for UskBedrockAssist
+# Each menu can have buttons that execute commands, open other forms, or open inventory GUIs
+
+menus:
+  main:
+    title: "§6§lPainel do Jogador"
+    background: GRAY_STAINED_GLASS_PANE
+    buttons:
+      - id: "loja"
+        slot: 10
+        material: EMERALD
+        name: "§a§lLoja"
+        lore:
+          - "§7Acesse a loja do servidor"
+          - "§7e compre itens exclusivos"
+        action:
+          type: COMMAND
+          command: "shop"
+        permission: ""
+        visible-if: ""
+
+      - id: "homes"
+        slot: 12
+        material: BEDROCK
+        name: "§b§lHomes"
+        lore:
+          - "§7Gerencie suas homes"
+          - "§7e teleporte-se rapidamente"
+        action:
+          type: HOMES
+        permission: ""
+        visible-if: ""
+
+      - id: "leilao"
+        slot: 14
+        material: GOLDEN_SHOVEL
+        name: "§6§lLeilão"
+        lore:
+          - "§7Compre e venda itens"
+          - "§7no leilão do servidor"
+        action:
+          type: COMMAND
+          command: "ah"
+        permission: ""
+        visible-if: ""
+
+      - id: "teleportes"
+        slot: 15
+        material: ENDER_PEARL
+        name: "§b§lTeleportes"
+        lore:
+          - "§7Teleporte-se para outros"
+          - "§7jogadores ou volte atrás"
+        action:
+          type: COMMAND
+          command: "teleportes"
+        permission: ""
+        visible-if: ""
+
+      - id: "clan"
+        slot: 16
+        material: IRON_SWORD
+        name: "§c§lClã"
+        lore:
+          - "§7Gerencie seu clã"
+          - "§7e faça alianças"
+        action:
+          type: COMMAND
+          command: "clan"
+        permission: ""
+        visible-if: ""
+
+      - id: "kits"
+        slot: 28
+        material: DIAMOND_CHESTPLATE
+        name: "§6§lKits"
+        lore:
+          - "§7Receba kits gratuitos"
+          - "§7e recompensas"
+        action:
+          type: COMMAND
+          command: "kits"
+        permission: ""
+        visible-if: ""
+
+      - id: "economia"
+        slot: 30
+        material: GOLD_INGOT
+        name: "§e§lEconomia"
+        lore:
+          - "§7Ver seu saldo"
+          - "§7e fazer pagamentos"
+        action:
+          type: FORM
+          form: "economia"
+        permission: ""
+        visible-if: ""
+
+      - id: "eventos"
+        slot: 32
+        material: FIREWORK_ROCKET
+        name: "§5§lEventos"
+        lore:
+          - "§7Veja os próximos eventos"
+          - "§7e participe de competições"
+        action:
+          type: COMMAND
+          command: "events"
+        permission: ""
+        visible-if: ""
+
+      - id: "suporte"
+        slot: 44
+        material: BOOK
+        name: "§a§lSuporte"
+        lore:
+          - "§7Precisa de ajuda?"
+          - "§7Fale com a equipe"
+        action:
+          type: COMMAND
+          command: "suporte"
+        permission: ""
+        visible-if: ""
+
+      - id: "raid"
+        slot: 11
+        material: NETHERITE_SWORD
+        name: "§c§lRaid"
+        lore:
+          - "§7Participe da raid ativa"
+          - "§7e enfrente os bosses"
+        action:
+          type: COMMAND
+          command: "raid"
+        permission: ""
+        visible-if: ""
+
+      - id: "duel"
+        slot: 13
+        material: DIAMOND_SWORD
+        name: "§c§lDuel"
+        lore:
+          - "§7Desafie outro jogador"
+          - "§7para um duelo"
+        action:
+          type: DUEL
+        permission: ""
+        visible-if: ""
+
+      - id: "queue"
+        slot: 29
+        material: REDSTONE
+        name: "§6§lQueue"
+        lore:
+          - "§7Entre na fila de espera"
+          - "§7para minigames"
+        action:
+          type: COMMAND
+          command: "queue"
+        permission: ""
+        visible-if: ""
+
+      - id: "spawn"
+        slot: 31
+        material: END_CRYSTAL
+        name: "§a§lSpawn"
+        lore:
+          - "§7Teleporte-se para"
+          - "§7o spawn do servidor"
+        action:
+          type: COMMAND
+          command: "spawn"
+        permission: ""
+        visible-if: ""
+
+      - id: "scoreboard"
+        slot: 33
+        material: MAP
+        name: "§f§lScoreboard"
+        lore:
+          - "§7Ative ou desative a"
+          - "§7scoreboard do servidor"
+        action:
+          type: COMMAND
+          command: "sb"
+        permission: ""
+        visible-if: ""
+
+      - id: "mending"
+        slot: 34
+        material: ANVIL
+        name: "§a§lMending"
+        lore:
+          - "§7Repare seus itens"
+          - "§7na bigorna do servidor"
+        action:
+          type: COMMAND
+          command: "mending"
+        permission: ""
+        visible-if: ""
+
+      - id: "world"
+        slot: 35
+        material: GRASS_BLOCK
+        name: "§a§lMundo ll"
+        lore:
+          - "§7Teleporte-se para"
+          - "§7o mundo ll"
+        action:
+          type: COMMAND
+          command: "mvtp ll:world"
+        permission: ""
+        visible-if: ""
+
+      - id: "discord"
+        slot: 36
+        material: DISC_BLOCK
+        name: "§b§lDiscord"
+        lore:
+          - "§7Entre no nosso Discord"
+          - "§7para ficar por dentro"
+          - "§7de novidades e eventos"
+        action:
+          type: COMMAND
+          command: "discord"
+        permission: ""
+        visible-if: ""
+
+  economia:
+    title: "§e§lEconomia"
+    background: GRAY_STAINED_GLASS_PANE
+    buttons:
+      - id: "saldo"
+        slot: 11
+        material: GOLD_INGOT
+        name: "§6§lSeu Saldo"
+        lore:
+          - "§7Saldo atual: §f%vault_eco_balance%"
+        action:
+          type: BALANCE
+      - id: "pagar"
+        slot: 13
+        material: EMERALD
+        name: "§a§lPagar"
+        lore:
+          - "§7Envie dinheiro para outros"
+        action:
+          type: PAY
+      - id: "loja"
+        slot: 15
+        material: SHOPPING_CART
+        name: "§e§lLoja"
+        lore:
+          - "§7Compre itens com seu saldo"
+        action:
+          type: COMMAND
+          command: "shop"
+      - id: "back"
+        slot: 49
+        material: ARROW
+        name: "§c§lVoltar"
+        lore:
+          - "§7Voltar ao menu principal"
+        action:
+          type: FORM
+          form: "main"
+
+# Favorites System
+favorites:
+  enabled: true
+  max-favorites: 10
+  favorites-file: "favorites.yml"
+
+# Page System
+pagination:
+  items-per-page: 45
+  show-page-indicators: true
+  navigation-buttons:
+    previous:
+      material: ARROW
+      name: "§a§lAnterior"
+    next:
+      material: ARROW
+      name: "§e§lPróximo"
+      lore:
+        - "§7Página {current} de {total}"

@@ -1,0 +1,534 @@
+# UskAssist - Menu Configuration
+
+menus:
+  main:
+    title: "§6§lPainel do Jogador"
+    size: 54
+    background: GRAY_STAINED_GLASS_PANE
+    items:
+      tpa:
+        slot: 11
+        material: ENDER_PEARL
+        name: "§d§lTPA"
+        lore:
+          - "§7Envie um pedido de teleporte"
+          - "§7para outro jogador"
+        action:
+          type: TPA
+        permission: ""
+        visible-if: ""
+
+      tpahere:
+        slot: 12
+        material: CHORUS_FRUIT
+        name: "§5§lTPAHere"
+        lore:
+          - "§7Peça para outro jogador"
+          - "§7vir até você"
+        action:
+          type: TPAHERE
+        permission: ""
+        visible-if: ""
+
+      tpaccept:
+        slot: 13
+        material: LIME_DYE
+        name: "§a§lTPAccept"
+        lore:
+          - "§7Aceite um pedido de teleporte"
+          - "§7pendente"
+        action:
+          type: COMMAND
+          command: "tpaccept"
+        permission: ""
+        visible-if: ""
+
+      homes:
+        slot: 14
+        material: BEDROCK
+        name: "§b§lHomes"
+        lore:
+          - "§7Gerencie suas homes"
+          - "§7e teleporte-se rapidamente"
+        action:
+          type: COMMAND
+          command: "homes"
+        permission: ""
+        visible-if: ""
+
+      back:
+        slot: 15
+        material: ENDER_EYE
+        name: "§b§lBack"
+        lore:
+          - "§7Teleporte de volta para"
+          - "§7sua ultima localizacao"
+        action:
+          type: COMMAND
+          command: "back"
+        permission: ""
+        visible-if: ""
+
+      loja:
+        slot: 20
+        material: EMERALD
+        name: "§a§lLoja"
+        lore:
+          - "§7Acesse a loja do servidor"
+          - "§7e compre itens exclusivos"
+        action:
+          type: COMMAND
+          command: "shop"
+        permission: ""
+        visible-if: ""
+
+      economia:
+        slot: 21
+        material: GOLD_INGOT
+        name: "§e§lEconomia"
+        lore:
+          - "§7Ver seu saldo: §f%vault_eco_balance%"
+          - "§7Fazer pagamentos"
+        action:
+          type: MENU
+          menu: "economia"
+        permission: ""
+        visible-if: ""
+
+      kits:
+        slot: 22
+        material: DIAMOND_CHESTPLATE
+        name: "§6§lKits"
+        lore:
+          - "§7Receba kits gratuitos"
+          - "§7e recompensas"
+        action:
+          type: COMMAND
+          command: "kits"
+        permission: ""
+        visible-if: ""
+
+      clan:
+        slot: 23
+        material: IRON_SWORD
+        name: "§c§lClã"
+        lore:
+          - "§7Gerencie seu clã"
+          - "§7e faça alianças"
+        action:
+          type: COMMAND
+          command: "clan"
+        permission: ""
+        visible-if: ""
+
+      suporte:
+        slot: 24
+        material: BOOK
+        name: "§a§lSuporte"
+        lore:
+          - "§7Precisa de ajuda?"
+          - "§7Fale com a equipe"
+        action:
+          type: MESSAGE
+          message: "§eContate um staff pelo Discord ou no chat."
+        permission: ""
+        visible-if: ""
+
+      fechar:
+        slot: 49
+        material: BARRIER
+        name: "§c§lFechar"
+        lore:
+          - "§7Feche o menu"
+        action:
+          type: CLOSE
+        permission: ""
+        visible-if: ""
+
+      raid:
+        slot: 29
+        material: NETHERITE_SWORD
+        name: "§c§lRaid"
+        lore:
+          - "§7Participe da raid ativa"
+          - "§7e enfrente os bosses"
+        action:
+          type: COMMAND
+          command: "raid"
+        permission: ""
+        visible-if: ""
+
+      duel:
+        slot: 30
+        material: DIAMOND_SWORD
+        name: "§c§lDuel"
+        lore:
+          - "§7Desafie outro jogador"
+          - "§7para um duelo"
+        action:
+          type: DUEL
+        permission: ""
+        visible-if: ""
+
+      queue:
+        slot: 31
+        material: REDSTONE
+        name: "§6§lQueue"
+        lore:
+          - "§7Entre na fila de espera"
+          - "§7para minigames"
+        action:
+          type: COMMAND
+          command: "queue"
+        permission: ""
+        visible-if: ""
+
+      spawn:
+        slot: 32
+        material: END_CRYSTAL
+        name: "§a§lSpawn"
+        lore:
+          - "§7Teleporte-se para"
+          - "§7o spawn do servidor"
+        action:
+          type: COMMAND
+          command: "spawn"
+        permission: ""
+        visible-if: ""
+
+      scoreboard:
+        slot: 33
+        material: MAP
+        name: "§f§lScoreboard"
+        lore:
+          - "§7Ative ou desative a"
+          - "§7scoreboard do servidor"
+        action:
+          type: COMMAND
+          command: "sb"
+        permission: ""
+        visible-if: ""
+
+      mending:
+        slot: 34
+        material: ANVIL
+        name: "§a§lMending"
+        lore:
+          - "§7Repare seus itens"
+          - "§7na bigorna do servidor"
+        action:
+          type: COMMAND
+          command: "mending"
+        permission: ""
+        visible-if: ""
+
+      semi_anarquia:
+        slot: 28
+        material: CRIMSON_NYLIUM
+        name: "§c§lSemi Anarquia"
+        lore:
+          - "§7Teleporte-se para"
+          - "§7o mundo semi anarquia"
+        action:
+          type: COMMAND
+          command: "mvtp ll:world"
+        permission: ""
+        visible-if: ""
+
+      discord:
+        slot: 36
+        material: PLAYER_HEAD
+        skull-texture: "eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvMzU3ZDc3OTUwM2Q4YjU2YjExNzYzYzk5YzViM2IxN2Q2YTVhMjI5ZTc2ZmNkYzU0MTA4NDc4NmZhNDE2MTFmYiJ9fX0="
+        name: "§b§lDiscord"
+        lore:
+          - "§7Entre no nosso Discord"
+          - "§7para ficar por dentro"
+          - "§7de novidades e eventos"
+        action:
+          type: COMMAND
+          command: "discord"
+        permission: ""
+        visible-if: ""
+
+  economia:
+    title: "§e§lEconomia"
+    size: 54
+    background: GRAY_STAINED_GLASS_PANE
+    items:
+      saldo:
+        slot: 12
+        material: GOLD_INGOT
+        name: "§6§lSeu Saldo"
+        lore:
+          - "§7Saldo atual: §f%vault_eco_balance%"
+        action:
+          type: NONE
+        permission: ""
+        visible-if: ""
+
+      pagar:
+        slot: 14
+        material: EMERALD
+        name: "§a§lPagar"
+        lore:
+          - "§7Envie dinheiro para outros jogadores"
+        action:
+          type: CHAT_PAY
+        permission: ""
+        visible-if: ""
+
+      loja:
+        slot: 16
+        material: SHOPPING_CART
+        name: "§e§lLoja"
+        lore:
+          - "§7Compre itens com seu saldo"
+        action:
+          type: COMMAND
+          command: "shop"
+        permission: ""
+        visible-if: ""
+
+      leilao:
+        slot: 30
+        material: GOLD_NUGGET
+        name: "§6§lLeilão"
+        lore:
+          - "§7Compre e venda no leilão"
+        action:
+          type: COMMAND
+          command: "ah"
+        permission: ""
+        visible-if: ""
+
+      back:
+        slot: 50
+        material: ARROW
+        name: "§c§lBack"
+        lore:
+          - "§7Voltar ao menu principal"
+        action:
+          type: MENU
+          menu: "main"
+        permission: ""
+        visible-if: ""
+
+  help:
+    title: "§6§lAjuda do Servidor"
+    size: 54
+    background: GRAY_STAINED_GLASS_PANE
+    items:
+      info:
+        slot: 10
+        material: BOOK
+        name: "§b§lInformações"
+        lore:
+          - "§7Informações gerais sobre"
+          - "§7o servidor e suas regras"
+        action:
+          type: MESSAGE
+          message: "§6§lBem-vindo! §r§7Use os comandos do menu para se locomover, ver clans, lojas e mais. Divirta-se!"
+        permission: ""
+        visible-if: ""
+
+      discord:
+        slot: 11
+        material: PLAYER_HEAD
+        skull-texture: "eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvMzU3ZDc3OTUwM2Q4YjU2YjExNzYzYzk5YzViM2IxN2Q2YTVhMjI5ZTc2ZmNkYzU0MTA4NDc4NmZhNDE2MTFmYiJ9fX0="
+        name: "§b§lDiscord"
+        lore:
+          - "§7Entre no nosso Discord"
+          - "§7para novidades e eventos"
+        action:
+          type: COMMAND
+          command: "discord"
+        permission: ""
+        visible-if: ""
+
+      loja:
+        slot: 12
+        material: EMERALD
+        name: "§a§lLoja"
+        lore:
+          - "§7Compre itens na loja"
+          - "§7do servidor"
+        action:
+          type: COMMAND
+          command: "shop"
+        permission: ""
+        visible-if: ""
+
+      leilao:
+        slot: 13
+        material: GOLD_NUGGET
+        name: "§6§lLeilão"
+        lore:
+          - "§7Compre e venda itens"
+          - "§7no leilão"
+        action:
+          type: COMMAND
+          command: "ah"
+        permission: ""
+        visible-if: ""
+
+      warp:
+        slot: 14
+        material: ENDER_PEARL
+        name: "§d§lWarps"
+        lore:
+          - "§7Teleporte-se para"
+          - "§7warps do servidor"
+        action:
+          type: COMMAND
+          command: "warps"
+        permission: ""
+        visible-if: ""
+
+      spawn:
+        slot: 15
+        material: END_CRYSTAL
+        name: "§a§lSpawn"
+        lore:
+          - "§7Volte ao spawn"
+        action:
+          type: COMMAND
+          command: "spawn"
+        permission: ""
+        visible-if: ""
+
+      clans:
+        slot: 20
+        material: IRON_SWORD
+        name: "§c§lClans"
+        lore:
+          - "§7Gerencie seu clã,"
+          - "§7alianças e guerras"
+        action:
+          type: COMMAND
+          command: "clan"
+        permission: ""
+        visible-if: ""
+
+      raid:
+        slot: 21
+        material: NETHERITE_SWORD
+        name: "§c§lRaid"
+        lore:
+          - "§7Participe da raid"
+          - "§7enfrentando bosses"
+        action:
+          type: COMMAND
+          command: "raid"
+        permission: ""
+        visible-if: ""
+
+      duel:
+        slot: 22
+        material: DIAMOND_SWORD
+        name: "§c§lDuel"
+        lore:
+          - "§7Desafie outro jogador"
+          - "§7para um duelo"
+        action:
+          type: DUEL
+        permission: ""
+        visible-if: ""
+
+      homes:
+        slot: 23
+        material: BEDROCK
+        name: "§b§lHomes"
+        lore:
+          - "§7Gerencie suas homes"
+        action:
+          type: COMMAND
+          command: "homes"
+        permission: ""
+        visible-if: ""
+
+      tpa:
+        slot: 24
+        material: CHORUS_FRUIT
+        name: "§5§lTPA"
+        lore:
+          - "§7Envie ou aceite"
+          - "§7pedidos de teleporte"
+        action:
+          type: TPA
+        permission: ""
+        visible-if: ""
+
+      kits:
+        slot: 30
+        material: DIAMOND_CHESTPLATE
+        name: "§6§lKits"
+        lore:
+          - "§7Receba kits gratuitos"
+        action:
+          type: COMMAND
+          command: "kits"
+        permission: ""
+        visible-if: ""
+
+      mending:
+        slot: 31
+        material: ANVIL
+        name: "§a§lMending"
+        lore:
+          - "§7Repare seus itens"
+          - "§7na bigorna"
+        action:
+          type: COMMAND
+          command: "mending"
+        permission: ""
+        visible-if: ""
+
+      mundo:
+        slot: 32
+        material: GRASS_BLOCK
+        name: "§a§lMundos"
+        lore:
+          - "§7Teleporte-se para"
+          - "§7outros mundos"
+        action:
+          type: COMMAND
+          command: "mvtp"
+        permission: ""
+        visible-if: ""
+
+      scoreboard:
+        slot: 33
+        material: MAP
+        name: "§f§lScoreboard"
+        lore:
+          - "§7Ative/desative a"
+          - "§7scoreboard"
+        action:
+          type: COMMAND
+          command: "sb"
+        permission: ""
+        visible-if: ""
+
+      eventos:
+        slot: 34
+        material: FIREWORK_ROCKET
+        name: "§5§lEventos"
+        lore:
+          - "§7Veja os próximos"
+          - "§7eventos do servidor"
+        action:
+          type: COMMAND
+          command: "events"
+        permission: ""
+        visible-if: ""
+
+      fechar:
+        slot: 49
+        material: BARRIER
+        name: "§c§lFechar"
+        lore:
+          - "§7Feche o menu"
+        action:
+          type: CLOSE
+        permission: ""
+        visible-if: ""

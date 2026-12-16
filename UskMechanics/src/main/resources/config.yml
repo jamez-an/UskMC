@@ -1,0 +1,73 @@
+# UskMechanics Configuration
+
+money-steal:
+  enabled: true
+
+  percentage: 10.0
+
+  min-steal: 0.0
+  max-steal: 0.0
+
+  cooldown: 0
+
+  enabled-worlds:
+    - world
+    - world_nether
+    - world_the_end
+
+  messages:
+    killer: "&aVocê roubou &e$%amount%&a de &e%victim%&a!"
+    victim: "&cVocê perdeu &e$%amount%&c ao ser morto por &e%killer%&c!"
+    cooldown: "&cAguarde %time% segundos antes de roubar novamente."
+    no-money: "&c%victim% não tem dinheiro para ser roubado."
+
+# Worlds where K/D (kills/deaths) should NOT be counted
+# Uses metadata flag read by UskClans ClanListener
+no-kd-worlds:
+  - "eventos"
+
+# Fix TAB plugin bug that applies owner prefixes to pet nametags
+fix-pet-nametags:
+  enabled: true
+  # How often to scan for incorrect pet nametags (in ticks, 20 = 1 second)
+  interval: 20
+
+# Arena System
+# Arenas are saved automatically; this section is managed by commands
+arenas: {}
+arena-protection: {}
+
+# Boss Raid Event System
+raid:
+  enabled: true
+  countdown-seconds: 30
+
+  auto-schedule:
+    enabled: false
+    interval-minutes: 120
+
+  bosses:
+    WITHER_COLOSSO:
+      spawn-world: "world"
+      spawn-x: 0
+      spawn-y: 64
+      spawn-z: 0
+      health-override: 0
+      display-name: "&4&lWither Colosso"
+      reward-multiplier: 1.0
+    BOSS_2:
+      spawn-world: "world"
+      spawn-x: 0
+      spawn-y: 64
+      spawn-z: 0
+      health-override: 0
+      display-name: "&c&lBoss 2"
+      reward-multiplier: 1.0
+    BOSS_3:
+      spawn-world: "world"
+      spawn-x: 0
+      spawn-y: 64
+      spawn-z: 0
+      health-override: 0
+      display-name: "&c&lBoss 3"
+      reward-multiplier: 1.0

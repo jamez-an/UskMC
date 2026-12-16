@@ -1,0 +1,7 @@
+# Item que o admin dá ao jogador
+item:
+  material: PLAYER_HEAD
+  name: "&6Skin Aleatória"
+  lore:
+    - "&7Clique com o botão direito"
+    - "&7para receber uma skin aleatória"

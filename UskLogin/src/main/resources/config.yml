@@ -1,0 +1,51 @@
+# UskLogin 2 — login por senha para Paper em modo offline (sem Velocity/BungeeCord).
+
+# Tempo, em segundos, para o jogador fazer /login ou /register antes de ser expulso.
+auth-timeout-seconds: 60
+
+# Tentativas de senha errada antes de expulsar.
+max-login-attempts: 5
+
+# Reconectar do MESMO IP dentro desse tempo entra sem pedir senha. 0 desliga.
+# Cuidado: quem divide a internet (mesma casa, mesmo Wi-Fi) tem o mesmo IP.
+session-minutes: 10
+
+password:
+  min-length: 6
+  max-length: 64
+
+# Jogadores do Bedrock que entram pelo Geyser/Floodgate já são verificados pela conta Xbox:
+# entram sem senha. Só vale se o plugin floodgate estiver instalado.
+floodgate-auto-login: true
+
+# Enquanto não loga, o jogador fica cego (não vê as coordenadas nem a base em volta).
+blind-while-unauthenticated: true
+
+# Recusa uma segunda conexão com o nick de quem já está logado,
+# em vez de derrubar quem está jogando.
+protect-online-players: true
+
+messages:
+  prefix: "<dark_gray>[<gold>Login</gold>]</dark_gray> "
+  need-register: "<yellow>Crie sua senha: <white>/register <senha> <senha>"
+  need-login: "<yellow>Entre com sua senha: <white>/login <senha>"
+  registered: "<green>Conta criada! Guarde bem a sua senha."
+  logged-in: "<green>Login efetuado. Bom jogo!"
+  session-resumed: "<green>Sessão retomada pelo mesmo IP."
+  floodgate-login: "<green>Conta Bedrock verificada: login automático."
+  wrong-password: "<red>Senha incorreta. Tentativas restantes: <white><left>"
+  too-many-attempts: "Muitas tentativas de senha erradas."
+  timeout: "Tempo para fazer login acabou."
+  not-registered: "<red>Você ainda não tem conta. Use <white>/register <senha> <senha>"
+  already-registered: "<red>Você já tem conta. Use <white>/login <senha>"
+  already-logged-in: "<red>Você já está logado."
+  passwords-dont-match: "<red>As duas senhas não são iguais."
+  password-too-short: "<red>A senha precisa ter pelo menos <white><min></white> caracteres."
+  password-too-long: "<red>A senha pode ter no máximo <white><max></white> caracteres."
+  password-is-name: "<red>A senha não pode ser o seu nick."
+  password-changed: "<green>Senha trocada."
+  logged-out: "<yellow>Você saiu da conta."
+  must-login-first: "<red>Faça login primeiro."
+  wrong-name-case: "Esse nick já está registrado como <name>. Entre usando exatamente esse nick."
+  already-online: "Esse nick já está online no servidor."
+  please-wait: "<gray>Aguarde..."

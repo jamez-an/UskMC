@@ -1,0 +1,42 @@
+name: UskMechanics
+version: 1.0.0
+main: com.usk.mechanics.UskMechanics
+api-version: 1.21
+depend: [Vault]
+softdepend: [PlaceholderAPI]
+authors: [usk]
+description: Custom mechanics for Usk server
+
+commands:
+  bossraid:
+    description: Gerencia raids de boss
+    usage: /<command> [start|stop|status|list]
+    aliases: [raid]
+    permission: uskmechanics.raid.join
+  arena:
+    description: Gerencia arenas de raid
+    usage: /<command> [wand|create|delete|list|toggle|info]
+    permission: uskmechanics.arena.admin
+
+permissions:
+  uskmechanics.bypass:
+    description: Bypass money steal
+    default: op
+  uskmechanics.raid.start:
+    description: Iniciar/parar boss raid
+    default: op
+  uskmechanics.raid.stop:
+    description: Parar boss raid
+    default: op
+  uskmechanics.arena.admin:
+    description: Administrar arenas
+    default: op
+  uskmechanics.arena.bypass:
+    description: Bypass block protection
+    default: op
+  uskmechanics.raid.join:
+    description: Entrar na raid
+    default: true
+  uskmechanics.raid.setkit:
+    description: Definir kit da raid
+    default: op

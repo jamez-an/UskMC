@@ -1,0 +1,36 @@
+name: UskLogin
+main: com.usk.login.UskLoginPlugin
+version: ${project.version}
+api-version: '1.21'
+description: Login por senha para servidor Paper em modo offline, sem proxy.
+author: james
+softdepend: [floodgate]
+# O servidor baixa o driver do SQLite do Maven Central na primeira vez que liga.
+libraries:
+  - org.xerial:sqlite-jdbc:3.50.3.0
+
+commands:
+  register:
+    description: Cria sua senha.
+    usage: /register <senha> <senha>
+    aliases: [reg, registrar]
+  login:
+    description: Entra com sua senha.
+    usage: /login <senha>
+    aliases: [l, logar]
+  changepassword:
+    description: Troca sua senha.
+    usage: /changepassword <senha-atual> <senha-nova>
+    aliases: [trocarsenha]
+  logout:
+    description: Sai da sua conta sem desconectar.
+    usage: /logout
+  usklogin:
+    description: Administração do UskLogin.
+    usage: /usklogin <reload|info|unregister|setpassword> [nick] [senha]
+    permission: usklogin.admin
+
+permissions:
+  usklogin.admin:
+    description: Acesso a /usklogin.
+    default: op

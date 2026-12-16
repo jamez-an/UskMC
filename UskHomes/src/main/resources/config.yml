@@ -1,0 +1,44 @@
+database:
+  type: sqlite
+  host: localhost
+  port: 3306
+  database: usk_homes
+  username: root
+  password: ""
+  table-prefix: "usk_"
+
+economy:
+  enabled: true
+  currency-symbol: "$"
+clanhome-cost: 2000.0
+homes:
+  max-per-player: 7
+  cooldown: 5
+  warmup: 3
+  clan-home-cooldown: 10
+
+# Limite de homes por permissão
+# O plugin procura a permissão "uskhomes.limit.<numero>" e usa o maior valor encontrado
+# Exemplo no LuckPerms: /lp user <player> permission set uskhomes.limit.10
+home-limits:
+  enabled: true
+  default: 5
+teleport:
+  enabled: true
+  teleport-delay: 5
+  cancel-on-move: true
+  cancel-on-damage: true
+messages:
+  prefix: "&8[&bUskHomes&8] &r"
+  no-permission: "&cVocê não tem permissão para usar este comando."
+  home-set: "&aHome '&e%home%&a' definida com sucesso!"
+  home-deleted: "&aHome '&e%home%&a' deletada com sucesso!"
+  home-not-found: "&cHome '&e%home%&c' não encontrada."
+  teleporting: "&aTeleportando para '&e%home%&a' em &e%time%&a segundos..."
+  teleport-cancelled: "&cTeleporte cancelado: &e%reason%"
+  cooldown-active: "&cVocê deve esperar &e%time%&c segundos antes de usar este comando novamente."
+  max-homes-reached: "&cVocê atingiu o limite máximo de homes (&e%max%&c)."
+  clan-home-set: "&aHome do clan '&e%clan%&a' definida com sucesso!"
+  clan-home-teleporting: "&aTeleportando para a home do clan '&e%clan%&a' em &e%time%&a segundos..."
+  not-in-clan: "&cVocê não está em um clan."
+  clan-home-not-set: "&cO clan '&e%clan%&c' não tem uma home definida."

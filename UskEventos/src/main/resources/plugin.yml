@@ -1,0 +1,11 @@
+name: UskEventos
+main: com.usk.eventos.UskEventos
+version: 1.0.0
+api-version: '1.21'
+author: james
+commands:
+  uskeventos:
+    usage: /uskeventos give <player> [skin] | /uskeventos reload
+permissions:
+  uskeventos.admin:
+    default: op
