@@ -1,0 +1,46 @@
+name: UskAssist
+version: 1.0.0
+main: com.usk.assist.UskAssist
+api-version: '1.21'
+author: Usk
+description: Inventory GUI menu system for Java players
+depend: [Vault]
+softdepend: [PlaceholderAPI, LuckPerms, EssentialsX, PlayerWarps, AuctionHouse, SimpleClans, DynamicShop, EconomyShopGUI, Floodgate]
+commands:
+  uskassist:
+    description: Main command for UskAssist
+    aliases: [ua]
+    permission: uskassist.admin
+    usage: /<command> [reload|menu|stats|version]
+  assist:
+    description: Receive the help menu item
+    aliases: [menu, mainmenu, painel]
+    permission: uskassist.use
+    usage: /<command>
+  sb:
+    description: Toggle scoreboard visibility
+    aliases: [scoreboard]
+    permission: uskassist.use
+    usage: /<command>
+  help:
+    description: Open the help GUI
+    aliases: [ajuda, comandos]
+    permission: uskassist.use
+    usage: /<command>
+permissions:
+  uskassist.*:
+    description: All UskAssist permissions
+    default: op
+    children:
+      uskassist.use: true
+      uskassist.admin: true
+      uskassist.bypass: true
+  uskassist.use:
+    description: Use assist menu
+    default: true
+  uskassist.admin:
+    description: Admin commands
+    default: op
+  uskassist.bypass:
+    description: Bypass menu (Bedrock players use UskBedrockAssist)
+    default: false

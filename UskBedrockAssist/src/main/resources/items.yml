@@ -1,0 +1,40 @@
+# Item Definitions for UskBedrockAssist
+# Custom items used in forms and menus
+
+items:
+  menu_compass:
+    material: COMPASS
+    custom-model-data: 1
+    name: "§6§lPainel do Jogador"
+    lore:
+      - "§7Clique para abrir o menu"
+      - "§7de gerenciamento do servidor"
+
+  navigation_back:
+    material: ARROW
+    name: "§c§lVoltar"
+    lore:
+      - "§7Voltar ao menu anterior"
+
+  navigation_next:
+    material: ARROW
+    name: "§e§lPróximo"
+    lore:
+      - "§7Ir para próxima página"
+
+  navigation_previous:
+    material: ARROW
+    name: "§a§lAnterior"
+    lore:
+      - "§7Ir para página anterior"
+
+  page_indicator:
+    material: PAPER
+    name: "§e§lPágina {current}/{total}"
+    lore:
+      - "§7Navegue entre as páginas"
+
+  filler:
+    material: GRAY_STAINED_GLASS_PANE
+    name: " "
+    lore: []

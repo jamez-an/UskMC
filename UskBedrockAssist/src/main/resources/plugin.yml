@@ -1,0 +1,35 @@
+name: UskBedrockAssist
+version: 1.0.0
+main: com.usk.bedrockassist.UskBedrockAssist
+api-version: '1.21'
+author: Usk
+description: Bedrock forms and menu system for Geyser/Floodgate players
+depend: [Vault]
+softdepend: [floodgate, PlaceholderAPI, LuckPerms, EssentialsX, PlayerWarps, AuctionHouse, SimpleClans, DynamicShop, UskClans, UskHomes]
+commands:
+  bedrockassist:
+    description: Main command for UskBedrockAssist
+    aliases: [ba, bedrockmenu]
+    permission: uskbedrockassist.admin
+    usage: /<command> [reload|item]
+  bedrockmenu:
+    description: Open main bedrock menu
+    permission: uskbedrockassist.use
+    usage: /<command>
+permissions:
+  uskbedrockassist.*:
+    description: All UskBedrockAssist permissions
+    default: op
+    children:
+      uskbedrockassist.use: true
+      uskbedrockassist.admin: true
+      uskbedrockassist.bypass: true
+  uskbedrockassist.use:
+    description: Use bedrock forms
+    default: true
+  uskbedrockassist.admin:
+    description: Admin commands
+    default: op
+  uskbedrockassist.bypass:
+    description: Bypass bedrock forms (Java players)
+    default: op

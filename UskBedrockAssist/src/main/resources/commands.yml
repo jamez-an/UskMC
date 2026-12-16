@@ -1,0 +1,31 @@
+# Command-to-Form Mappings
+# When a Bedrock player runs a command, it gets converted to a form
+# Format: command: form_id
+
+commands:
+  shop: economia
+  ah: economia
+  auction: economia
+  warps: warps
+  warp: warps
+  homes: homes
+  home: homes
+  clan: main
+  clans: main
+  kits: main
+  kit: main
+  balance: economia
+  money: economia
+  eco: economia
+  pay: economia
+  tpa: main
+  tpahere: main
+  back: main
+  events: main
+  menu: main
+  mainmenu: main
+
+# Custom command overrides
+# Add your own command -> form mappings here
+custom:
+  # example: mycommand: my_custom_form

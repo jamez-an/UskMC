@@ -1,0 +1,90 @@
+database:
+  type: sqlite
+  host: localhost
+  port: 3306
+  database: usk_clans
+  username: root
+  password: ""
+  table-prefix: "usk_"
+
+economy:
+  enabled: true
+  currency-symbol: "$"
+  kill-reward: 10.0
+
+clans:
+  create-cost: 1000.0
+  max-members: 50
+  home-cooldown: 10
+  claim-radius: 100
+  max-claims: 10
+
+wars:
+  enabled: true
+  declare-cost: 500.0
+  duration-minutes: 30
+  max-score: 50
+  cooldown-minutes: 60
+
+leveling:
+  enabled: true
+  kill-exp: 5
+  playtime-exp: 1
+  event-exp-multiplier: 2.0
+
+events:
+  enabled: true
+  default-exp-reward: 100
+  default-money-reward: 0
+  max-participants: 50
+  broadcast-on-create: true
+  broadcast-on-start: true
+
+updates:
+  enabled: true
+  show-on-login: true
+  maximum-messages: 8
+  keep-days: 30
+  categories:
+    members: true
+    bank: true
+    beacon: true
+    wars: true
+    raids: true
+    administration: true
+
+tag-format:
+  enabled: true
+  format: "&8[&b%tag%&8]"
+  inject-scoreboard: true
+  inject-tab: true
+
+messages:
+  prefix: "&8[&bUskClans&8] &r"
+  no-permission: "&cVocê não tem permissão para usar este comando."
+  clan-created: "&aClan '&e%clan%&a' criado com sucesso por &e%player%&a!"
+  clan-disbanded: "&aClan '&e%clan%&a' foi dissolvido."
+  player-joined: "&a%player% &eentrou no clan."
+  player-left: "&c%player% &esaiu do clan."
+  player-kicked: "&c%player% &efoi expulso do clan."
+  invite-sent: "&aConvite enviado para &e%player%&a."
+  invite-received: "&aVocê foi convidado para o clan '&e%clan%&a'. Use /clan accept para aceitar."
+  invite-expired: "&cO convite expirou."
+  already-in-clan: "&cVocê já está em um clan."
+  not-in-clan: "&cVocê não está em um clan."
+  clan-not-found: "&cClan '&e%clan%&c' não encontrado."
+  clan-full: "&cO clan '&e%clan%&c' está cheio."
+  insufficient-funds: "&cFundos insuficientes. Custo: &e%cost%%currency%"
+  claim-created: "&aClaim criado com sucesso."
+  claim-removed: "&aClaim removido com sucesso."
+  max-claims-reached: "&cVocê atingiu o limite máximo de claims (&e%max%&c)."
+  home-set: "&aHome do clan definida com sucesso!"
+  home-teleporting: "&aTeleportando para a home do clan em &e%time%&a segundos..."
+  home-not-set: "&cO clan não tem uma home definida."
+  war-declared: "&c[GUERRA] %attacker% declarou guerra contra %defender%!"
+  war-ended: "&e[GUERRA] A guerra entre %clan1% e %clan2% terminou! Vencedor: %winner%"
+  clan-level-up: "&a[Clan] Seu clan subiu para o nível &e%level%&a!"
+  alliance-formed: "&aAliança formada com &e%clan%&a!"
+  alliance-broken: "&cAliança quebrada com &e%clan%&c."
+  rank-promoted: "&a%player% foi promovido para &e%role%&a!"
+  rank-demoted: "&e%player% foi rebaixado para &e%role%&e."

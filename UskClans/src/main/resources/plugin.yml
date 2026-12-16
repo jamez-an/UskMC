@@ -1,0 +1,10 @@
+name: UskClans
+version: 1.0.0
+main: com.usk.clans.UskClans
+api-version: '1.21'
+depend: [Vault, PlaceholderAPI]
+softdepend: [UskBreakIn]
+commands:
+  clan:
+    description: Main command for UskClans
+    aliases: [c, team]

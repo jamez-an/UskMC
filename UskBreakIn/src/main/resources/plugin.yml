@@ -1,0 +1,17 @@
+name: UskBreakIn
+version: '${project.version}'
+main: com.usk.breakin.UskBreakInPlugin
+api-version: '1.21'
+depend: [Vault]
+softdepend: [SimpleClans, ClansLite, KingdomsX, UskClans]
+commands:
+  breakin:
+    description: Main command for UskBreakIn
+    aliases: [bi]
+permissions:
+  breakin.admin:
+    description: Allows full access to UskBreakIn admin commands
+    default: op
+  breakin.player:
+    description: Allows player access to UskBreakIn
+    default: true

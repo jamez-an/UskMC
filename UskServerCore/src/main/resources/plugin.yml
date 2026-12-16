@@ -1,0 +1,35 @@
+name: UskServerCore
+version: 1.0.0
+main: com.usk.servercore.UskServerCore
+api-version: '1.21'
+author: Usk
+description: Core plugin with admin GUI
+depend: [Vault]
+softdepend: [Vanish]
+commands:
+  servercore:
+    description: Open the admin GUI
+    aliases: [usc, core]
+    permission: servercore.use
+    usage: /<command>
+permissions:
+  servercore.*:
+    description: All ServerCore permissions
+    default: op
+    children:
+      servercore.use: true
+      servercore.admin: true
+      servercore.vanish: true
+      servercore.vanish.see: true
+  servercore.use:
+    description: Access main GUI
+    default: op
+  servercore.admin:
+    description: Full admin access
+    default: op
+  servercore.vanish:
+    description: Toggle vanish
+    default: op
+  servercore.vanish.see:
+    description: See vanished players
+    default: op

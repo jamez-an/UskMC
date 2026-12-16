@@ -1,0 +1,85 @@
+# UskBedrockAssist - Configuration
+# Bedrock Forms and Menu System for Geyser/Floodgate players
+
+# Menu Item Settings
+menu-item:
+  enabled: true
+  material: COMPASS
+  custom-model-data: 1
+  name: "§6§lPainel do Jogador"
+  lore:
+    - "§7Clique para abrir o menu"
+    - "§7de gerenciamento do servidor"
+    - ""
+    - "§eJogadores Online: §f%server_online%"
+    - "§eBedrock: §f%bedrockassist_bedrock_online%"
+    - "§eJava: §f%bedrockassist_java_online%"
+  slot: 8
+  unbreakable: true
+  hide-flags: true
+  # Protection settings
+  protection:
+    prevent-drop: false
+    prevent-move: false
+    prevent-place: true
+    prevent-break: true
+    prevent-despawn: true
+    respawn-item: true
+
+# General Settings
+use-placeholderapi: true
+log-commands: false
+
+# Universal Command Settings
+universal-command:
+  enabled: true
+  command: "assist"
+  aliases: ["menu", "mainmenu", "painel"]
+  permission: "uskbedrockassist.use"
+
+# Command Interception
+command-interception:
+  enabled: true
+  # List of commands to convert to forms
+  commands:
+    - "shop"
+    - "ah"
+    - "auction"
+    - "warps"
+    - "warp"
+    - "homes"
+    - "home"
+    - "tpa"
+    - "tpahere"
+    - "back"
+    - "balance"
+    - "money"
+    - "eco"
+    - "pay"
+    - "kits"
+    - "kit"
+    - "clan"
+    - "clans"
+    - "faction"
+    - "jobs"
+    - "events"
+    - "events"
+    - "menu"
+    - "mainmenu"
+    - "bedrockmenu"
+
+# Integration Settings
+integrations:
+  essentials-x: true
+  player-warps: true
+  auction-house: true
+  simple-clans: true
+  dynamic-shop: true
+  economy-shop-gui: true
+  ax-rewards: true
+
+# Performance
+performance:
+  cache-forms: true
+  cache-time: 30
+  async-form-generation: true

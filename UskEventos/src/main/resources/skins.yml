@@ -1,0 +1,7 @@
+# Skins disponíveis para o item aleatório
+# Aceita: URL do textures.minecraft.net ou URL direta de PNG (minecraftskins.com, etc)
+# O SkinsRestorer converte automaticamente
+skins:
+  exemplo:
+    name: "&aSkin Exemplo"
+    url: "https://www.minecraftskins.com/uploads/skins/2017/10/24/skin_2017102419432172401.png"

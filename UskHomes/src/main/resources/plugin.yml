@@ -1,0 +1,18 @@
+name: UskHomes
+version: 1.0.0
+main: com.usk.homes.UskHomes
+api-version: '1.21'
+depend: [UskClans, Vault]
+commands:
+  sethome:
+    description: Set a personal home
+  home:
+    description: Teleport to a home
+  delhome:
+    description: Delete a home
+  homes:
+    description: Open the homes GUI
+  setclanhome:
+    description: Set the clan home
+  clanhome:
+    description: Teleport to the clan home
