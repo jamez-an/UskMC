@@ -1,7 +1,8 @@
 package com.usk.login;
 
-import java.util.Locale;
 import java.util.Set;
+import java.util.regex.Pattern;
+import java.util.stream.Collectors;
 import org.apache.logging.log4j.Level;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Marker;
@@ -11,31 +12,31 @@ import org.apache.logging.log4j.core.filter.AbstractFilter;
 import org.apache.logging.log4j.message.Message;
 
 /**
- * O servidor grava no console "Fulano issued server command: /login minhasenha".
- * Este filtro troca essas linhas por nada, para a senha não ir parar no latest.log.
+ * O servidor grava no console "Fulano issued server command: /login minhasenha", e outros
+ * plugins podem gravar o comando digitado de outro jeito (o UskAssist chegou a logar
+ * "[UskAssist] command: /login ..."). Este filtro descarta qualquer linha de log que contenha
+ * um dos comandos secretos com barra, em qualquer posição, para a senha não ir parar no
+ * latest.log.
  */
 final class PasswordLogFilter extends AbstractFilter {
-  private static final String MARK = "issued server command: /";
-  private final Set<String> commands;
+  private final Pattern pattern;
 
   PasswordLogFilter(Set<String> commands) {
-    this.commands = commands;
+    String names = commands.stream().map(Pattern::quote).collect(Collectors.joining("|"));
+    // "/" no começo ou depois de espaço, aspas ou dois-pontos; namespace opcional (plugin:cmd);
+    // o nome do comando tem que terminar em espaço ou no fim da linha.
+    this.pattern = Pattern.compile(
+        "(?:^|[\\s\"':\\[])/(?:[a-z0-9_.\\-]+:)?(?:" + names + ")(?=\\s|$)",
+        Pattern.CASE_INSENSITIVE);
   }
 
   static void install(Set<String> commands) {
     ((Logger) LogManager.getRootLogger()).addFilter(new PasswordLogFilter(commands));
   }
 
-  private Result check(String msg) {
-    if (msg == null) return Result.NEUTRAL;
-    int i = msg.indexOf(MARK);
-    if (i < 0) return Result.NEUTRAL;
-    String rest = msg.substring(i + MARK.length()).toLowerCase(Locale.ROOT);
-    int space = rest.indexOf(' ');
-    String cmd = space < 0 ? rest : rest.substring(0, space);
-    int colon = cmd.indexOf(':');
-    if (colon >= 0) cmd = cmd.substring(colon + 1);
-    return commands.contains(cmd) ? Result.DENY : Result.NEUTRAL;
+  Result check(String msg) {
+    if (msg == null || msg.indexOf('/') < 0) return Result.NEUTRAL;
+    return pattern.matcher(msg).find() ? Result.DENY : Result.NEUTRAL;
   }
 
   @Override

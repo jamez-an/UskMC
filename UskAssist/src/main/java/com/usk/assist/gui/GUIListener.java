@@ -124,7 +124,6 @@ public class GUIListener implements Listener {
     @EventHandler
     public void onPlayerCommand(PlayerCommandPreprocessEvent event) {
         String msg = event.getMessage().toLowerCase(java.util.Locale.ROOT).trim();
-        plugin.getLogger().info("[UskAssist] command: " + msg);
         if (msg.equals("/duel") || msg.equals("/duel ")) {
             Player player = event.getPlayer();
             if (!player.hasPermission("uskassist.use")) return;
