@@ -1,0 +1,32 @@
+name: UskDuels
+version: '${project.version}'
+main: com.usk.duels.UskDuels
+api-version: '1.21'
+author: Usk
+description: Duelos 1v1 com kits, fila, espectador, rating e arenas que se regeneram sozinhas
+softdepend: [PlaceholderAPI]
+libraries:
+  - org.xerial:sqlite-jdbc:3.50.3.0
+
+commands:
+  duel:
+    description: Desafia um jogador e gerencia seus duelos
+    usage: /duel <jogador> [kit] | accept | deny | queue | leave | spectate | stats | top | toggle
+    aliases: [duelo, 1v1]
+    permission: uskduels.use
+  duels:
+    description: Administração do UskDuels (arenas, kits)
+    usage: /duels <arena|kit|wand|stop|reload|resetstats>
+    aliases: [ds]
+    permission: uskduels.admin
+
+permissions:
+  uskduels.use:
+    description: Usar duelos (desafiar, fila, espectar, ver stats)
+    default: true
+  uskduels.admin:
+    description: Criar arenas e kits, parar duelos
+    default: op
+  uskduels.bypass:
+    description: Ignora a proteção das arenas e o bloqueio de comandos
+    default: op

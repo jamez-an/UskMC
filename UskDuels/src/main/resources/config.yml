@@ -1,0 +1,108 @@
+# UskDuels - duelos 1v1 com arenas que se regeneram sozinhas.
+# Mensagens usam MiniMessage (https://docs.advntr.dev/minimessage/format.html).
+
+settings:
+  # Quanto tempo um pedido de duelo vale.
+  request-expire-seconds: 30
+  # Espera entre um pedido e outro do mesmo jogador.
+  request-cooldown-seconds: 5
+  # Contagem antes da luta (todos ficam parados e sem dano).
+  countdown-seconds: 5
+  # Duração máxima da luta; ao passar disso dá empate. 0 = sem limite.
+  max-duration-seconds: 600
+  # Tempo que o vencedor fica na arena antes de voltar.
+  end-delay-seconds: 3
+  # Quem levou ou deu dano de outro jogador há menos que isso não pode entrar em duelo
+  # (evita usar o duelo para fugir de uma luta).
+  combat-tag-seconds: 15
+  # Duelo com o próprio inventário. Nada cai ao perder, não dá para dropar nem pegar item do
+  # outro, e não dá para quebrar, colocar ou usar blocos da arena. O que for gasto na luta
+  # (comida, poção, flecha, durabilidade) fica gasto.
+  own-inventory-enabled: true
+  # Rating (ELO).
+  default-rating: 1000
+  k-factor: 32
+  # Não conta rating nem estatística quando os dois jogadores têm o mesmo IP
+  # (evita farmar rating com conta alternativa no modo offline).
+  same-ip-no-stats: true
+  # Quantos blocos a regeneração arruma por tick.
+  regen-blocks-per-tick: 4000
+  # Tamanho máximo de uma arena, em blocos.
+  max-arena-volume: 250000
+  # Até quantos blocos fora da arena o espectador pode voar.
+  spectator-margin: 8
+  # Mundos onde não dá para pedir duelo.
+  blacklisted-worlds: []
+  # Únicos comandos liberados durante o duelo e para quem está espectando.
+  allowed-commands: [duel, duelo, 1v1, msg, tell, w, r, reply, m, list]
+
+messages:
+  prefix: "<dark_gray>[<red>Duelo<dark_gray>]</dark_gray> "
+  no-permission: "<prefix><red>Você não tem permissão."
+  players-only: "<prefix><red>Só jogadores podem usar isso."
+  player-not-found: "<prefix><red>Jogador <white><name></white> não está online."
+  kit-not-found: "<prefix><red>Kit <white><kit></white> não existe."
+  no-kits: "<prefix><red>Nenhum kit criado ainda. Peça para um admin usar /duels kit save."
+  own-disabled: "<prefix><red>Duelo com o próprio inventário está desligado."
+  self-duel: "<prefix><red>Você não pode duelar com você mesmo."
+  not-accepting: "<prefix><red><name> não está aceitando pedidos de duelo."
+  cooldown: "<prefix><red>Espere <white><seconds>s</white> para mandar outro pedido."
+  already-sent: "<prefix><red>Você já mandou um pedido para <name>. Espere ele responder."
+  request-sent: "<prefix><gray>Pedido enviado para <white><name></white> (<yellow><kit></yellow>). Vale por <seconds>s."
+  request-received: "<prefix><white><name></white> <gray>te desafiou para um duelo (<yellow><kit></yellow>)."
+  request-buttons: "<dark_gray>ou /duel accept <name>"
+  request-expired-sender: "<prefix><gray>Seu pedido para <white><name></white> expirou."
+  request-expired-target: "<prefix><gray>O pedido de <white><name></white> expirou."
+  no-request: "<prefix><red>Você não tem pedido de duelo pendente<name_suffix>."
+  request-denied-sender: "<prefix><white><name></white> <red>recusou seu duelo."
+  request-denied-target: "<prefix><gray>Você recusou o duelo de <white><name></white>."
+  no-arena: "<prefix><red>Nenhuma arena livre agora. Tente de novo em alguns segundos."
+  start-failed: "<prefix><red>Não deu para começar o duelo. Nada foi alterado no seu inventário."
+  busy-match: "<prefix><red><name> já está em um duelo."
+  busy-spectating: "<prefix><red><name> está espectando um duelo. Use /duel leave."
+  in-combat: "<prefix><red><name> está em combate. Espere alguns segundos."
+  not-safe: "<prefix><red><name> precisa estar parado em lugar seguro (sem cair, sem fogo, sem lava, fora de veículo)."
+  bad-gamemode: "<prefix><red><name> precisa estar no modo sobrevivência ou aventura."
+  blacklisted-world: "<prefix><red>Não dá para duelar neste mundo."
+  in-arena: "<prefix><red><name> está dentro de uma arena."
+  dead: "<prefix><red><name> está morto."
+  countdown: "<prefix><gray>Começa em <white><seconds></white>..."
+  countdown-title: "<yellow><bold><seconds>"
+  fight-title: "<red><bold>LUTEM!"
+  match-start: "<prefix><gray>Duelo contra <white><opponent></white> <dark_gray>(<green><opponent_rating></green>)</dark_gray> com <yellow><kit></yellow> na arena <aqua><arena></aqua>."
+  win: "<prefix><green>Você venceu <white><opponent></white>! <gray>Rating: <white><rating></white> (<green>+<delta></green>)"
+  lose: "<prefix><red>Você perdeu para <white><opponent></white>. <gray>Rating: <white><rating></white> (<red>-<delta></red>)"
+  win-norating: "<prefix><green>Você venceu <white><opponent></white>! <gray>(sem rating: mesmo IP)"
+  lose-norating: "<prefix><red>Você perdeu para <white><opponent></white>. <gray>(sem rating: mesmo IP)"
+  draw: "<prefix><yellow>O duelo terminou empatado (<reason>)."
+  opponent-left: "<prefix><gray><white><name></white> saiu do servidor e perdeu o duelo."
+  forfeit: "<prefix><gray><white><name></white> desistiu do duelo."
+  spectator-result: "<prefix><white><winner></white> <gray>venceu <white><loser></white>."
+  spectator-draw: "<prefix><gray>O duelo terminou empatado."
+  command-blocked: "<prefix><red>Esse comando não pode ser usado durante o duelo."
+  no-drop: "<prefix><red>Não dá para dropar itens no duelo."
+  no-build: "<prefix><red>Não dá para mexer nos blocos aqui."
+  arena-locked: "<prefix><red>Essa arena está em uso."
+  queue-joined: "<prefix><gray>Você entrou na fila de <yellow><kit></yellow>. <dark_gray>(/duel leave para sair)"
+  queue-left: "<prefix><gray>Você saiu da fila."
+  queue-already: "<prefix><red>Você já está na fila de <kit>."
+  not-in-queue: "<prefix><red>Você não está em fila, duelo ou espectando."
+  spectate-start: "<prefix><gray>Espectando <white><name></white>. <dark_gray>(/duel leave para sair)"
+  spectate-stop: "<prefix><gray>Você parou de espectar."
+  not-in-match: "<prefix><red><name> não está em um duelo."
+  toggle-off: "<prefix><gray>Você <red>não</red> recebe mais pedidos de duelo."
+  toggle-on: "<prefix><gray>Você voltou a receber pedidos de duelo."
+  stats: "<prefix><white><name></white><gray>: <green><wins></green> vitórias, <red><losses></red> derrotas, <yellow><draws></yellow> empates, rating <aqua><rating></aqua>, sequência <white><streak></white> (melhor <white><best></white>)"
+  top-header: "<prefix><gold>Top rating:"
+  top-line: "<gray><pos>. <white><name></white> <dark_gray>-</dark_gray> <aqua><rating></aqua> <dark_gray>(<green><wins></green>V/<red><losses></red>D)"
+  top-empty: "<prefix><gray>Ninguém duelou ainda."
+  kit-menu-title: "<dark_red>Escolha o kit"
+  own-inventory-name: "<yellow>Próprio inventário"
+  help: |-
+    <red><bold>Duelos</bold></red>
+    <yellow>/duel <jogador> [kit]</yellow> <gray>desafia (sem kit abre o menu)
+    <yellow>/duel accept|deny [jogador]</yellow> <gray>responde um pedido
+    <yellow>/duel queue <kit></yellow> <gray>entra na fila
+    <yellow>/duel leave</yellow> <gray>sai da fila, desiste ou para de espectar
+    <yellow>/duel spectate <jogador></yellow> <gray>assiste um duelo
+    <yellow>/duel stats [jogador]</yellow> <gray>| <yellow>/duel top</yellow> <gray>| <yellow>/duel toggle</yellow>

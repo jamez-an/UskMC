@@ -41,6 +41,7 @@ Resumindo:
 | `UskMechanics/` | Mecânicas próprias (boss raid, arenas) | Vault |
 | `UskServerCore/` | Painel de admin | Vault |
 | `UskEventos/` | Item de skin aleatória para eventos | — |
+| `UskDuels/` | Duelos 1v1: kits, fila, espectador, rating e arenas que se regeneram sozinhas | — (PlaceholderAPI opcional) |
 
 ## Como buildar
 
