@@ -42,7 +42,9 @@ public class HomeServiceImpl implements HomeService {
 
     @Override
     public boolean setHome(Player player, String name, Location location) {
-        if (!canCreateHome(player)) return false;
+        if (!HomeManager.nomeValido(name)) return false;
+        boolean existe = homeManager.getHome(player.getUniqueId(), name) != null;
+        if (!existe && !canCreateHome(player)) return false;
         homeManager.setHome(player.getUniqueId(), name, location);
         return true;
     }
@@ -62,10 +64,8 @@ public class HomeServiceImpl implements HomeService {
 
     @Override
     public boolean renameHome(Player player, String oldName, String newName) {
-        Home home = homeManager.getHome(player.getUniqueId(), oldName);
-        if (home == null) return false;
-        homeManager.renameHome(player.getUniqueId(), oldName, newName);
-        return true;
+        if (!HomeManager.nomeValido(newName)) return false;
+        return homeManager.renameHome(player.getUniqueId(), oldName, newName);
     }
 
     @Override

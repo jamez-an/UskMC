@@ -20,7 +20,7 @@ public class DelHomeCommand implements CommandExecutor, TabCompleter {
     @Override
     public boolean onCommand(CommandSender sender, Command command, String label, String[] args) {
         if (!(sender instanceof Player)) {
-            sender.sendMessage(ChatColor.RED + "Only players can use this command.");
+            sender.sendMessage(ChatColor.RED + "Só jogadores podem usar este comando.");
             return true;
         }
 
@@ -29,12 +29,12 @@ public class DelHomeCommand implements CommandExecutor, TabCompleter {
 
         Home home = plugin.getHomeManager().getHome(player.getUniqueId(), name);
         if (home == null) {
-            player.sendMessage(ChatColor.RED + "Home '" + name + "' not found.");
+            player.sendMessage(ChatColor.RED + "Home '" + name + "' não encontrada.");
             return true;
         }
 
         plugin.getHomeManager().deleteHome(player.getUniqueId(), name);
-        player.sendMessage(ChatColor.GREEN + "Home '" + name + "' deleted successfully!");
+        player.sendMessage(ChatColor.GREEN + "Home '" + name + "' deletada!");
 
         return true;
     }

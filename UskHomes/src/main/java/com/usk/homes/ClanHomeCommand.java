@@ -21,7 +21,7 @@ public class ClanHomeCommand implements CommandExecutor {
     @Override
     public boolean onCommand(CommandSender sender, Command command, String label, String[] args) {
         if (!(sender instanceof Player)) {
-            sender.sendMessage(ChatColor.RED + "Only players can use this command.");
+            sender.sendMessage(ChatColor.RED + "Só jogadores podem usar este comando.");
             return true;
         }
 
@@ -29,13 +29,13 @@ public class ClanHomeCommand implements CommandExecutor {
 
         ClanService cs = Bukkit.getServicesManager().load(ClanService.class);
         if (cs == null) {
-            player.sendMessage(ChatColor.RED + "UskClans is not loaded.");
+            player.sendMessage(ChatColor.RED + "O UskClans não está carregado.");
             return true;
         }
 
         ClanPlayer cp = cs.getClanPlayer(player);
         if (cp == null || cp.getClanId() == null) {
-            player.sendMessage(ChatColor.RED + "You are not in a clan.");
+            player.sendMessage(ChatColor.RED + "Você não está em um clã.");
             return true;
         }
 
@@ -44,11 +44,11 @@ public class ClanHomeCommand implements CommandExecutor {
             try {
                 num = Integer.parseInt(args[0]);
                 if (num < 1 || num > 3) {
-                    player.sendMessage(ChatColor.RED + "Use: /clanhome <1|2|3> (default: 1)");
+                    player.sendMessage(ChatColor.RED + "Use: /clanhome <1|2|3> (padrão: 1)");
                     return true;
                 }
             } catch (NumberFormatException e) {
-                player.sendMessage(ChatColor.RED + "Use: /clanhome <1|2|3> (default: 1)");
+                player.sendMessage(ChatColor.RED + "Use: /clanhome <1|2|3> (padrão: 1)");
                 return true;
             }
         }

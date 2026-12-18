@@ -22,7 +22,7 @@ public class HomeCommand implements CommandExecutor, TabCompleter {
     @Override
     public boolean onCommand(CommandSender sender, Command command, String label, String[] args) {
         if (!(sender instanceof Player)) {
-            sender.sendMessage(ChatColor.RED + "Only players can use this command.");
+            sender.sendMessage(ChatColor.RED + "Só jogadores podem usar este comando.");
             return true;
         }
 
@@ -37,13 +37,13 @@ public class HomeCommand implements CommandExecutor, TabCompleter {
 
         Home home = plugin.getHomeManager().getHome(player.getUniqueId(), name);
         if (home == null) {
-            player.sendMessage(ChatColor.RED + "Home '" + name + "' not found.");
+            player.sendMessage(ChatColor.RED + "Home '" + name + "' não encontrada. Veja suas homes com /homes.");
             return true;
         }
 
         Location loc = home.getLocation();
         if (loc == null) {
-            player.sendMessage(ChatColor.RED + "The world for this home is no longer available.");
+            player.sendMessage(ChatColor.RED + "O mundo dessa home não está mais disponível.");
             return true;
         }
 

@@ -9,6 +9,7 @@ import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.SQLException;
 import java.util.*;
+import java.util.concurrent.ConcurrentHashMap;
 
 public class HomeManager {
 
@@ -18,13 +19,13 @@ public class HomeManager {
 
     public HomeManager(UskHomes plugin) {
         this.plugin = plugin;
-        this.homes = new HashMap<>();
+        this.homes = new ConcurrentHashMap<>();
     }
 
     public void loadAll() {
         Connection conn = plugin.getDatabaseManager().getConnection();
         if (conn == null) {
-            plugin.getLogger().warning("Cannot load homes: connection is null.");
+            plugin.getLogger().warning("Não deu para carregar as homes: sem conexão com o banco.");
             return;
         }
 
@@ -43,12 +44,12 @@ public class HomeManager {
                 float pitch = rs.getFloat("pitch");
 
                 Home home = new Home(id, ownerUuid, name, world, x, y, z, yaw, pitch);
-                homes.computeIfAbsent(ownerUuid, k -> new HashMap<>()).put(name.toLowerCase(), home);
+                homes.computeIfAbsent(ownerUuid, k -> new ConcurrentHashMap<>()).put(name.toLowerCase(), home);
                 count++;
             }
-            plugin.getLogger().info("Loaded " + count + " homes from database.");
+            plugin.getLogger().info("Carregadas " + count + " homes do banco.");
         } catch (SQLException e) {
-            plugin.getLogger().severe("Failed to load homes!");
+            plugin.getLogger().severe("Falha ao carregar as homes!");
             e.printStackTrace();
         }
     }
@@ -76,54 +77,63 @@ public class HomeManager {
         return max;
     }
 
+    /** Guarda (ou substitui) a home. A gravação no banco roda fora da thread principal. */
     public Home setHome(UUID ownerUuid, String name, Location loc) {
         String id = ownerUuid.toString() + "_" + name.toLowerCase();
         Home home = new Home(id, ownerUuid, name, loc.getWorld().getName(), loc.getX(), loc.getY(), loc.getZ(), loc.getYaw(), loc.getPitch());
-
-        homes.computeIfAbsent(ownerUuid, k -> new HashMap<>()).put(name.toLowerCase(), home);
-
-        Connection conn = plugin.getDatabaseManager().getConnection();
-        try (PreparedStatement ps = conn.prepareStatement("INSERT OR REPLACE INTO homes (id, owner_uuid, name, world, x, y, z, yaw, pitch) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)")) {
-            ps.setString(1, home.getId());
-            ps.setString(2, home.getOwnerUuid().toString());
-            ps.setString(3, home.getName());
-            ps.setString(4, home.getWorldName());
-            ps.setDouble(5, home.getX());
-            ps.setDouble(6, home.getY());
-            ps.setDouble(7, home.getZ());
-            ps.setFloat(8, home.getYaw());
-            ps.setFloat(9, home.getPitch());
-            ps.executeUpdate();
-        } catch (SQLException e) {
-            e.printStackTrace();
-        }
-
+        guardar(home);
         return home;
     }
 
-    public void renameHome(UUID ownerUuid, String oldName, String newName) {
-        Home oldHome = getHome(ownerUuid, oldName);
-        if (oldHome == null) return;
-        org.bukkit.World world = Bukkit.getWorld(oldHome.getWorldName());
-        if (world == null) return;
-        Location loc = new Location(world, oldHome.getX(), oldHome.getY(), oldHome.getZ(), oldHome.getYaw(), oldHome.getPitch());
-        setHome(ownerUuid, newName, loc);
+    private void guardar(Home home) {
+        homes.computeIfAbsent(home.getOwnerUuid(), k -> new ConcurrentHashMap<>()).put(home.getName().toLowerCase(), home);
+        plugin.getDatabaseManager().executar(conn -> {
+            try (PreparedStatement ps = conn.prepareStatement("INSERT OR REPLACE INTO homes (id, owner_uuid, name, world, x, y, z, yaw, pitch) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)")) {
+                ps.setString(1, home.getId());
+                ps.setString(2, home.getOwnerUuid().toString());
+                ps.setString(3, home.getName());
+                ps.setString(4, home.getWorldName());
+                ps.setDouble(5, home.getX());
+                ps.setDouble(6, home.getY());
+                ps.setDouble(7, home.getZ());
+                ps.setFloat(8, home.getYaw());
+                ps.setFloat(9, home.getPitch());
+                ps.executeUpdate();
+            }
+        });
+    }
+
+    /**
+     * Renomeia usando as coordenadas guardadas (funciona mesmo se o mundo estiver descarregado).
+     *
+     * @return false se a home não existe ou se já existe outra com o novo nome
+     */
+    public boolean renameHome(UUID ownerUuid, String oldName, String newName) {
+        Home old = getHome(ownerUuid, oldName);
+        if (old == null) return false;
+        Home existente = getHome(ownerUuid, newName);
+        if (existente != null && existente != old) return false;
         deleteHome(ownerUuid, oldName);
+        String id = ownerUuid.toString() + "_" + newName.toLowerCase();
+        guardar(new Home(id, ownerUuid, newName, old.getWorldName(), old.getX(), old.getY(), old.getZ(), old.getYaw(), old.getPitch()));
+        return true;
     }
 
     public void deleteHome(UUID ownerUuid, String name) {
         Map<String, Home> playerHomes = homes.get(ownerUuid);
-        if (playerHomes != null) {
-            Home home = playerHomes.remove(name.toLowerCase());
-            if (home != null) {
-                Connection conn = plugin.getDatabaseManager().getConnection();
-                try (PreparedStatement ps = conn.prepareStatement("DELETE FROM homes WHERE id=?")) {
-                    ps.setString(1, home.getId());
-                    ps.executeUpdate();
-                } catch (SQLException e) {
-                    e.printStackTrace();
-                }
+        if (playerHomes == null) return;
+        Home home = playerHomes.remove(name.toLowerCase());
+        if (home == null) return;
+        plugin.getDatabaseManager().executar(conn -> {
+            try (PreparedStatement ps = conn.prepareStatement("DELETE FROM homes WHERE id=?")) {
+                ps.setString(1, home.getId());
+                ps.executeUpdate();
             }
-        }
+        });
+    }
+
+    /** Nome válido de home: 1 a 24 letras, números, espaço, _ ou -. */
+    public static boolean nomeValido(String nome) {
+        return nome != null && nome.length() <= 24 && nome.matches("[\\p{L}\\p{N} _-]+") && !nome.isBlank();
     }
 }
