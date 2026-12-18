@@ -1,44 +1,54 @@
-database:
-  type: sqlite
-  host: localhost
-  port: 3306
-  database: usk_homes
-  username: root
-  password: ""
-  table-prefix: "usk_"
+# UskHomes: homes pessoais e de clã, /tpa e /rtp.
+# Teleporte com espera parado, bloqueado em combate (CombatLogX), tudo configurável.
 
-economy:
-  enabled: true
-  currency-symbol: "$"
-clanhome-cost: 2000.0
-homes:
-  max-per-player: 7
-  cooldown: 5
-  warmup: 3
-  clan-home-cooldown: 10
+# Segundos parado antes de qualquer teleporte (/home, /clanhome, /tpa, /rtp).
+# /tpa e /rtp podem ter espera própria nas seções abaixo.
+teleport-delay: 5
 
-# Limite de homes por permissão
-# O plugin procura a permissão "uskhomes.limit.<numero>" e usa o maior valor encontrado
-# Exemplo no LuckPerms: /lp user <player> permission set uskhomes.limit.10
+teleporte:
+  cancelar-ao-mexer: true
+  cancelar-ao-levar-dano: true
+  # Com o CombatLogX no servidor, quem está em combate não se teleporta
+  bloquear-em-combate: true
+
+# ---------- Homes ----------
+# Limite de homes por permissão: o plugin usa o maior "uskhomes.limit.<número>" que a pessoa tiver.
+# Exemplo no LuckPerms: /lp user <jogador> permission set uskhomes.limit.10 true
 home-limits:
   enabled: true
   default: 5
-teleport:
-  enabled: true
-  teleport-delay: 5
-  cancel-on-move: true
-  cancel-on-damage: true
-messages:
-  prefix: "&8[&bUskHomes&8] &r"
-  no-permission: "&cVocê não tem permissão para usar este comando."
-  home-set: "&aHome '&e%home%&a' definida com sucesso!"
-  home-deleted: "&aHome '&e%home%&a' deletada com sucesso!"
-  home-not-found: "&cHome '&e%home%&c' não encontrada."
-  teleporting: "&aTeleportando para '&e%home%&a' em &e%time%&a segundos..."
-  teleport-cancelled: "&cTeleporte cancelado: &e%reason%"
-  cooldown-active: "&cVocê deve esperar &e%time%&c segundos antes de usar este comando novamente."
-  max-homes-reached: "&cVocê atingiu o limite máximo de homes (&e%max%&c)."
-  clan-home-set: "&aHome do clan '&e%clan%&a' definida com sucesso!"
-  clan-home-teleporting: "&aTeleportando para a home do clan '&e%clan%&a' em &e%time%&a segundos..."
-  not-in-clan: "&cVocê não está em um clan."
-  clan-home-not-set: "&cO clan '&e%clan%&c' não tem uma home definida."
+homes:
+  # Usado só se home-limits.enabled for false
+  max-per-player: 7
+  # Mundos onde não dá para definir home
+  mundos-bloqueados: [lobby, arena, eventos, admin]
+
+# A partir da 4ª home, cada uma nova custa isto (0 desliga). Trocar uma home de lugar é de graça.
+sethome-cost: 500.0
+# Custo de definir a base do clã (sai do banco do clã)
+clanhome-cost: 2000.0
+
+# ---------- /tpa, /tpahere ----------
+tpa:
+  expira-segundos: 60
+  cooldown-segundos: 10
+  # Segundos parado depois que o pedido é aceito (quem vai se teleportar fica parado)
+  espera-segundos: 5
+  # Quem está nestes mundos não envia nem recebe pedidos (evita fugir do lobby/arena/evento)
+  mundos-bloqueados: [lobby, arena, eventos, admin]
+
+# ---------- /rtp ----------
+rtp:
+  # Só funciona partindo destes mundos, e leva para o mesmo mundo
+  mundos-permitidos: [world]
+  # Distância do centro da borda do mundo (sempre limitada pela borda)
+  raio-minimo: 500
+  raio-maximo: 5000
+  # Quantos lugares sortear antes de desistir
+  tentativas: 15
+  espera-segundos: 5
+  cooldown-segundos: 300
+  # Cobrado só quando o teleporte acontece (0 = de graça)
+  custo: 0.0
+  # Não cai dentro de regiões do WorldGuard (bases, spawn, áreas protegidas)
+  evitar-worldguard: true

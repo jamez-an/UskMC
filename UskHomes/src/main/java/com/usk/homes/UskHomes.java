@@ -15,6 +15,9 @@ public final class UskHomes extends JavaPlugin {
     private TeleportManager teleportManager;
     private VaultManager vaultManager;
     private HomeGUI homeGUI;
+    private TpaManager tpaManager;
+    private RtpManager rtpManager;
+    private final Cooldowns cooldowns = new Cooldowns();
 
     @Override
     public void onEnable() {
@@ -26,13 +29,16 @@ public final class UskHomes extends JavaPlugin {
 
         vaultManager = new VaultManager(this);
         if (!vaultManager.setupEconomy()) {
-            getLogger().warning("Vault economy not hooked.");
+            getLogger().warning("Vault sem economia: nada será cobrado.");
         }
 
         homeManager = new HomeManager(this);
         homeManager.loadAll();
 
         teleportManager = new TeleportManager(this);
+        tpaManager = new TpaManager(this);
+        tpaManager.carregar();
+        rtpManager = new RtpManager(this);
         getServer().getPluginManager().registerEvents(new TeleportListener(this), this);
 
         getServer().getServicesManager().register(HomeService.class,
@@ -51,6 +57,13 @@ public final class UskHomes extends JavaPlugin {
         getCommand("setclanhome").setExecutor(new SetClanHomeCommand(this));
         getCommand("clanhome").setExecutor(new ClanHomeCommand(this));
 
+        TpaCommand tpaCmd = new TpaCommand(this);
+        for (String c : List.of("tpa", "tpahere", "tpaccept", "tpdeny", "tpcancel", "tpatoggle")) {
+            getCommand(c).setExecutor(tpaCmd);
+            getCommand(c).setTabCompleter(tpaCmd);
+        }
+        getCommand("rtp").setExecutor(new RtpCommand(this));
+
         getCommand("homes").setExecutor((sender, command, label, args) -> {
             if (sender instanceof org.bukkit.entity.Player) {
                 homeGUI.openGUI((org.bukkit.entity.Player) sender);
@@ -59,15 +72,16 @@ public final class UskHomes extends JavaPlugin {
         });
         getCommand("homes").setTabCompleter((sender, command, label, args) -> List.of());
 
-        getLogger().info("UskHomes has been enabled!");
+        getLogger().info("UskHomes ligado: homes, /tpa e /rtp.");
     }
 
     @Override
     public void onDisable() {
+        if (tpaManager != null) tpaManager.desligar();
         if (databaseManager != null) {
             databaseManager.disconnect();
         }
-        getLogger().info("UskHomes has been disabled!");
+        getLogger().info("UskHomes desligado.");
     }
 
     public static UskHomes getInstance() {
@@ -84,6 +98,18 @@ public final class UskHomes extends JavaPlugin {
 
     public TeleportManager getTeleportManager() {
         return teleportManager;
+    }
+
+    public TpaManager getTpaManager() {
+        return tpaManager;
+    }
+
+    public RtpManager getRtpManager() {
+        return rtpManager;
+    }
+
+    public Cooldowns getCooldowns() {
+        return cooldowns;
     }
 
     public VaultManager getVaultManager() {

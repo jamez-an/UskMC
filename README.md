@@ -34,7 +34,7 @@ Resumindo:
 |---|---|---|
 | `UskLogin/` | Login por senha (servidor em modo offline, sem Velocity); Bedrock entra direto via Floodgate | — (Floodgate opcional) |
 | `UskClans/` | Clãs | Vault, PlaceholderAPI |
-| `UskHomes/` | Homes pessoais e de clã (base para o /tpa) | Vault, UskClans |
+| `UskHomes/` | Homes pessoais e de clã, `/tpa` e `/rtp` (espera parado, bloqueio em combate) | Vault, UskClans (CombatLogX e WorldGuard opcionais) |
 | `UskBreakIn/` | Invasões | Vault (UskClans opcional) |
 | `UskAssist/` | Menus em inventário para Java | Vault (PlaceholderAPI opcional) |
 | `UskBedrockAssist/` | Menus em formulário para Bedrock | Vault, Floodgate |
@@ -58,3 +58,22 @@ O `.jar` sai em `target/` e vai para `plugins/`. Ordem quando for buildar tudo: 
 - **Vault** 1.7.3: ponte de economia e permissões
 - **PlaceholderAPI** 2.12.3: exigido pelo UskClans
 - **EssentialsX** 2.22.0: economia do Vault. No servidor, os comandos de home e tpa dele ficam em `disabled-commands` (home, homes, sethome, delhome, tpa, tpahere, tpaccept, tpdeny, tpacancel, tpaall, tpauto, tptoggle), porque o /home é do UskHomes.
+
+## UskHomes: homes, /tpa e /rtp
+
+| Comando | O que faz |
+|---|---|
+| `/sethome [nome]`, `/home [nome]`, `/delhome [nome]`, `/homes` | Homes pessoais (menu em `/homes`) |
+| `/setclanhome [1-3]`, `/clanhome [1-3]` | Bases do clã |
+| `/tpa <jogador>` | Pede para ir até o jogador |
+| `/tpahere <jogador>` | Pede para o jogador vir até você |
+| `/tpaccept [jogador]`, `/tpdeny [jogador]` | Responde ao pedido (também dá para clicar em [ACEITAR]/[NEGAR]) |
+| `/tpcancel` | Cancela o pedido que você enviou |
+| `/tpatoggle` | Liga/desliga o recebimento de pedidos |
+| `/rtp` | Teleporte aleatório e seguro na sobrevivência |
+
+Regras valem para todos os teleportes: espera parado (cancela se mexer ou levar dano), bloqueio em combate com o CombatLogX, pedido de `/tpa` expira em 60s. O `/rtp` sorteia o ponto dentro da borda do mundo, carrega o chunk sem travar o servidor, evita água, lava, vazio e regiões do WorldGuard. Tudo (tempos, raio, mundos, custo) fica em `plugins/UskHomes/config.yml`.
+
+Permissões: `uskhomes.tpa` e `uskhomes.rtp` (liberadas por padrão), `uskhomes.limit.<n>` (limite de homes) e as de staff `uskhomes.bypass.espera`, `.cooldown`, `.combate`, `.custo`.
+
+Atualizando do 1.0.0: apague o `UskHomes-1.0.0.jar` do servidor antes de colocar o 1.1.0 (dois jars do mesmo plugin dão erro). O banco `homes.db` continua igual; só ganha duas tabelas/índices novos sozinho. Chaves antigas e sem uso do `config.yml` (`database`, `economy`, `messages`) foram removidas.

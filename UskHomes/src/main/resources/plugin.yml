@@ -1,18 +1,77 @@
 name: UskHomes
-version: 1.0.0
+version: 1.1.0
 main: com.usk.homes.UskHomes
 api-version: '1.21'
+description: Homes pessoais e de clã, /tpa e /rtp com espera parado e bloqueio em combate.
 depend: [UskClans, Vault]
+softdepend: [CombatLogX, WorldGuard]
+
 commands:
   sethome:
-    description: Set a personal home
+    description: Define uma home pessoal
+    usage: /sethome [nome]
   home:
-    description: Teleport to a home
+    description: Vai para uma home
+    usage: /home [nome]
   delhome:
-    description: Delete a home
+    description: Apaga uma home
+    usage: /delhome [nome]
   homes:
-    description: Open the homes GUI
+    description: Abre o menu de homes
   setclanhome:
-    description: Set the clan home
+    description: Define a base do clã
+    usage: /setclanhome [1|2|3]
   clanhome:
-    description: Teleport to the clan home
+    description: Vai para a base do clã
+    usage: /clanhome [1|2|3]
+  tpa:
+    description: Pede para ir até um jogador
+    usage: /tpa <jogador>
+    permission: uskhomes.tpa
+  tpahere:
+    description: Pede para um jogador vir até você
+    usage: /tpahere <jogador>
+    permission: uskhomes.tpa
+  tpaccept:
+    description: Aceita um pedido de teleporte
+    usage: /tpaccept [jogador]
+    permission: uskhomes.tpa
+  tpdeny:
+    description: Nega um pedido de teleporte
+    usage: /tpdeny [jogador]
+    permission: uskhomes.tpa
+  tpcancel:
+    description: Cancela o pedido que você enviou
+    usage: /tpcancel
+    permission: uskhomes.tpa
+  tpatoggle:
+    description: Liga ou desliga o recebimento de pedidos de teleporte
+    usage: /tpatoggle
+    permission: uskhomes.tpa
+  rtp:
+    description: Teleporte aleatório na sobrevivência
+    usage: /rtp
+    permission: uskhomes.rtp
+
+permissions:
+  uskhomes.tpa:
+    description: Usar o /tpa e comandos relacionados
+    default: true
+  uskhomes.rtp:
+    description: Usar o /rtp
+    default: true
+  uskhomes.bypass.espera:
+    description: Teleportar sem esperar parado
+    default: op
+  uskhomes.bypass.cooldown:
+    description: Ignorar o tempo de recarga do /tpa e do /rtp
+    default: op
+  uskhomes.bypass.combate:
+    description: Teleportar mesmo em combate
+    default: op
+  uskhomes.bypass.custo:
+    description: Não pagar o custo do /rtp
+    default: op
+  uskhomes.tpa.ignorar-bloqueio:
+    description: Enviar pedido mesmo para quem usou /tpatoggle
+    default: op

@@ -152,8 +152,13 @@ public class HomeGUI implements Listener {
                 String text = stateSnapshot.getText();
                 Player p = stateSnapshot.getPlayer();
                 if (text != null && !text.isEmpty() && !text.equalsIgnoreCase(currentName)) {
-                    plugin.getHomeManager().renameHome(p.getUniqueId(), currentName, text);
-                    p.sendMessage(ChatColor.GREEN + "Home '" + currentName + "' renomeada para '" + text + "'!");
+                    if (!HomeManager.nomeValido(text)) {
+                        p.sendMessage(ChatColor.RED + "Nome inválido. Use até 24 letras, números, espaço, _ ou -.");
+                    } else if (plugin.getHomeManager().renameHome(p.getUniqueId(), currentName, text)) {
+                        p.sendMessage(ChatColor.GREEN + "Home '" + currentName + "' renomeada para '" + text + "'!");
+                    } else {
+                        p.sendMessage(ChatColor.RED + "Já existe uma home chamada '" + text + "'.");
+                    }
                 }
                 return Arrays.asList(
                     AnvilGUI.ResponseAction.close(),
